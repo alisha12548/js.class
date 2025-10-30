@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        * {
+            margin: 0%;
+            padding: 0%;
+            box-sizing: border-box;
+        }
+
+        .parent {
+            display: grid;
+            grid-template-columns: 200px 1fr ;
+            /* sidebar | content | ads */
+            grid-template-rows: 80px 1fr;
+            /* header | main area */
+            height: 100vh;
+            gap: 10px;
+            padding: 10px;
+            background: #f4f4f4;
+        }
+
+        .sidebar {
+            grid-column: 2 / 4;
+            /* span across all 3 columns */
+            background-color: red;
+            padding: 1rem;
+            border-radius: 8px;
+
+        }
+
+        .frontbar {
+
+            grid-row: 1/3;
+            background-color: green;
+            color: white;
+            padding: 1rem;
+            border-radius: 8px;
+        }
+
+        .leftside {
+            background-color: aquamarine;
+           
+        }
+
+        .endbar {
+            background-color: bisque;
+           
+        }
+    </style>
+</head>
+
+<body>
+    <div class="parent">
+        <div class="sidebar"></div>
+        <div class="frontbar"></div>
+        <div class="leftside"></div>
+        <!-- <div class="endbar"></div> -->
+    </div>
+
+</body>
+
+</html>

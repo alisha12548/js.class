@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        *{
+            margin: 0;
+            padding: 0; 
+            box-sizing: border-box;
+        }
+        .container{
+            width: 100dvw;
+            height: 100dvh;
+            border: 2px solid black;
+        }
+        .first{
+            width: 60%;
+            height: 100%;
+            background-color: aquamarine;
+            display: inline;
+            
+        }
+        .second{
+            width: 40%;
+            height: 100%;
+            background-color: beige;
+        }
+        .child{
+            width: 30%;
+            height: 10%;
+            background-color: brown;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="first"></div>
+        <div class="second">
+            <div class="child"></div>
+        </div>
+    </div>
+</body>
+</html>

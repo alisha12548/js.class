@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f4f7f9;
+    }
+    .container {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      grid-gap: 20px;
+      padding: 20px;
+    }
+    .card {
+      background: #fff;
+      border-radius: 8px;
+      padding: 15px;
+      box-shadow: 0 3px 6px rgba(0,0,0,0.1);
+    }
+    .card h3 {
+      font-size: 14px;
+      margin: 0 0 10px;
+      color: #666;
+    }
+    .big {
+      grid-column: span 3;
+    }
+    .wide {
+      grid-column: span 2;
+    }
+    canvas {
+      width: 100% !important;
+      height: 220px !important;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    table th, table td {
+      text-align: left;
+      padding: 6px;
+    }
+    table th {
+      background: #e2f0f4;
+    }
+    table tr:nth-child(even) {
+      background: #f8fafa;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <!-- Top cards -->
+    <div class="card"><h3>Avg. Contract Value</h3><canvas id="line1"></canvas></div>
+    <div class="card"><h3>Lead Response Time</h3><canvas id="line2"></canvas></div>
+    <div class="card"><h3>Sales Cycle Length</h3><canvas id="line3"></canvas></div>
+    <div class="card"><h3>Sales KPI</h3><canvas id="gauge"></canvas></div>
+
+    <!-- Bar chart -->
+    <div class="card big">
+      <h3>Avg. Contract Value</h3>
+      <canvas id="barChart"></canvas>
+    </div>
+
+    <!-- Top 5 Channels -->
+    <div class="card">
+      <h3>Top 5 Channels</h3>
+      <table>
+        <tr><th>Order Date</th><th>Country</th><th>Units Sold</th></tr>
+        <tr><td>10/18/2014</td><td>Libya</td><td>8446</td></tr>
+        <tr><td>11/7/2011</td><td>Canada</td><td>3018</td></tr>
+        <tr><td>10/31/2016</td><td>Libya</td><td>1517</td></tr>
+        <tr><td>4/10/2010</td><td>Japan</td><td>3322</td></tr>
+        <tr><td>8/16/2011</td><td>Chad</td><td>9845</td></tr>
+      </table>
+    </div>
+
+    <!-- Pie chart -->
+    <div class="card wide">
+      <h3>Item Type</h3>
+      <canvas id="pieChart"></canvas>
+    </div>
+
+    <!-- Scatter chart -->
+    <div class="card">
+      <h3>Sales Activity</h3>
+      <canvas id="scatterChart"></canvas>
+    </div>
+
+    <!-- Horizontal bar chart -->
+    <div class="card">
+      <h3>Top Deals</h3>
+      <canvas id="hBarChart"></canvas>
+    </div>
+
+  </div>
+
+  <script>
+    // Line charts
+    new Chart(document.getElementById('line1'), {
+      type: 'line',
+      data: {labels:[1,2,3,4,5,6], datasets:[{label:"Value",data:[1800,1600,2000,1700,1900,1890],borderColor:"#008b8b",fill:false}]},
+      options:{plugins:{legend:{display:false}},scales:{x:{display:false},y:{display:false}}}
+    });
+    new Chart(document.getElementById('line2'), {
+      type: 'line',
+      data: {labels:[1,2,3,4,5,6], datasets:[{data:[1000,1200,1100,900,1300,1090],borderColor:"#00a5d6",fill:false}]},
+      options:{plugins:{legend:{display:false}},scales:{x:{display:false},y:{display:false}}}
+    });
+    new Chart(document.getElementById('line3'), {
+      type: 'line',
+      data: {labels:[1,2,3,4,5,6], datasets:[{data:[10000,12000,11500,13000,11000,11460],borderColor:"#f2a800",fill:false}]},
+      options:{plugins:{legend:{display:false}},scales:{x:{display:false},y:{display:false}}}
+    });
+
+    // Gauge (simulate with doughnut)
+    new Chart(document.getElementById('gauge'), {
+      type: 'doughnut',
+      data: {labels:['Progress','Remaining'],
+        datasets:[{data:[263,400-263],backgroundColor:["#ff6b35","#eee"],borderWidth:0}]},
+      options:{circumference:180,rotation:270,cutout:"70%",plugins:{legend:{display:false}}}
+    });
+
+    // Bar chart
+    new Chart(document.getElementById('barChart'), {
+      type: 'bar',
+      data: {
+        labels:["Middle East","North America","Asia","Africa","Europe"],
+        datasets:[
+          {label:"Q1",data:[255,154,205,205,109],backgroundColor:"#008b8b"},
+          {label:"Q2",data:[437,90,117,117,35],backgroundColor:"#00a5d6"}
+        ]
+      },
+      options:{responsive:true,plugins:{legend:{position:"top"}}}
+    });
+
+    // Pie chart
+    new Chart(document.getElementById('pieChart'), {
+      type: 'pie',
+      data: {
+        labels:["Type A","Type B","Type C","Type D"],
+        datasets:[{data:[32,25,24,14],backgroundColor:["#f97316","#0ea5a4","#0369a1","#facc15"]}]
+      }
+    });
+
+    // Scatter chart
+    new Chart(document.getElementById('scatterChart'), {
+      type: 'scatter',
+      data: {
+        datasets:[
+          {label:"Orange",data:[{x:10,y:20},{x:15,y:10},{x:20,y:25}],backgroundColor:"#f97316"},
+          {label:"Teal",data:[{x:12,y:15},{x:25,y:30},{x:28,y:18}],backgroundColor:"#0ea5a4"}
+        ]
+      },
+      options:{scales:{x:{beginAtZero:true},y:{beginAtZero:true}}}
+    });
+
+    // Horizontal bar
+    new Chart(document.getElementById('hBarChart'), {
+      type: 'bar',
+      data: {
+        labels:["Deal A","Deal B","Deal C"],
+        datasets:[
+          {label:"Value A",data:[0.5,1.5,3.5],backgroundColor:"#0ea5a4"},
+          {label:"Value B",data:[0.6,2.0,2.8],backgroundColor:"#f97316"}
+        ]
+      },
+      options:{indexAxis:"y"}
+    });
+  </script>
+</body>
+</html>

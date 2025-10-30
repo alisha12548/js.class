@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard - Tokens Categories</title>
+  <style>
+    
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+
+}
+
+body {
+  display: flex;
+  min-height: 100vh;
+  background-color: #f8f9fb;
+  color: #333;
+}
+
+
+.sidebar {
+  width: 240px;
+  background-color: #1e1e2f;
+  color: #fff;
+  padding: 20px 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  
+}
+
+.sidebar h2 {
+  text-align: center;
+  margin-bottom: 20px;
+  font-size: 22px;
+  color: #ff5c5c;
+}
+
+.sidebar ul {
+  list-style: none;
+  padding: 0;
+}
+
+.sidebar ul li {
+  padding: 12px 20px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.sidebar ul li:hover,
+.sidebar ul li.active {
+  background-color: #33334d;
+  border-left: 4px solid #ff5c5c;
+}
+
+.logout {
+  padding: 12px 20px;
+  cursor: pointer;
+  text-align: center;
+  background: #444;
+  transition: 0.3s;
+}
+
+.logout:hover {
+  background: #ff5c5c;
+}
+
+
+.main {
+  flex: 1;
+  padding: 20px 30px;
+}
+
+.main-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
+}
+
+.main-header h1 {
+  font-size: 26px;
+}
+
+.search-sort {
+  display: flex;
+  gap: 15px;
+}
+
+.search-sort input {
+  padding: 8px 12px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+}
+
+.search-sort button {
+  padding: 8px 15px;
+  border: none;
+  background: #ff5c5c;
+  color: #fff;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.search-sort button:hover {
+  background: #e14d4d;
+}
+
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 20px;
+}
+
+.card {
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  overflow: hidden;
+  transition: transform 0.2s;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+}
+
+.card img {
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
+}
+
+.card-content {
+  padding: 15px;
+}
+
+.card-content h3 {
+  font-size: 18px;
+  margin-bottom: 10px;
+}
+
+.card-content p {
+  font-size: 14px;
+  color: #666;
+  margin-bottom: 5px;
+}
+
+  </style>
+</head>
+<body>
+  <div class="sidebar">
+    <div>
+      <h2>UFUND</h2>
+      <ul>
+        <li class="active">Dashboard</li>
+        <li>Categories</li>
+        <li>Assets/Products</li>
+        <li>All My Products</li>
+        <li>Tokenized Assets</li>
+        <li>P2P Transactions</li>
+        <li>Send Token</li>
+        <li>Campaign CRM</li>
+        <li>My Wallet</li>
+        <li>Analytics</li>
+        <li>Settings</li>
+      </ul>
+    </div>
+    <div class="logout">Logout</div>
+  </div>
+
+  
+  <div class="main">
+    
+    <div class="main-header">
+      <h1>Tokens Categories</h1>
+      <div class="search-sort">
+        <input type="text" placeholder="Search...">
+        <button>Sort</button>
+      </div>
+    </div>
+
+    
+    <div class="cards">
+      <div class="card">
+        <img src="https://picsum.photos/400/200?random=1" alt="Industrial Facilities">
+        <div class="card-content">
+          <h3>Industrial Facilities</h3>
+          <p>All Tokens: 15</p>
+          <p>New Tokens: 13</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="https://picsum.photos/400/200?random=2" alt="Equipment">
+        <div class="card-content">
+          <h3>Equipment</h3>
+          <p>All Tokens: 15</p>
+          <p>New Tokens: 13</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="https://picsum.photos/400/200?random=3" alt="Land">
+        <div class="card-content">
+          <h3>Land</h3>
+          <p>All Tokens: 15</p>
+          <p>New Tokens: 13</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="https://picsum.photos/400/200?random=4" alt="Fixed Assets">
+        <div class="card-content">
+          <h3>Fixed Assets</h3>
+          <p>All Tokens: 15</p>
+          <p>New Tokens: 13</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="https://picsum.photos/400/200?random=5" alt="Financial Assets">
+        <div class="card-content">
+          <h3>Financial Assets</h3>
+          <p>All Tokens: 15</p>
+          <p>New Tokens: 13</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="https://picsum.photos/400/200?random=6" alt="Commodities">
+        <div class="card-content">
+          <h3>Commodities</h3>
+          <p>All Tokens: 15</p>
+          <p>New Tokens: 13</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="https://picsum.photos/400/200?random=7" alt="Commercial & Rental">
+        <div class="card-content">
+          <h3>Commercial & Rental</h3>
+          <p>All Tokens: 15</p>
+          <p>New Tokens: 13</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="https://picsum.photos/400/200?random=8" alt="Agricultural Assets">
+        <div class="card-content">
+          <h3>Agricultural Assets</h3>
+          <p>All Tokens: 15</p>
+          <p>New Tokens: 13</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="https://picsum.photos/400/200?random=9" alt="Real Estate">
+        <div class="card-content">
+          <h3>Real Estate</h3>
+          <p>All Tokens: 15</p>
+          <p>New Tokens: 13</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>
